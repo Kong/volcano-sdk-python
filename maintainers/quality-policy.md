@@ -14,8 +14,16 @@ pull requests and the merge queue, the task also audits that commit's lock with
 the same pip-audit and fails only on vulnerabilities absent there. Findings
 match by package and any shared advisory ID or alias, not by version; inherited
 findings print as warnings. Unaudited dependencies and other strict failures
-still fail, and a base that cannot be audited fails on every finding. pip-audit
-has no baseline option, so `scripts/compare_dependency_audits.py` compares its
+still fail, and a base that cannot be audited fails on every finding. Neither
+pip-audit nor `uv audit` (uv 0.12.17) can compare against a base commit; their
+`--ignore-vuln` and `--ignore` options skip an ID at every version, so a static
+allowlist would need an edit for each new advisory. GitHub's
+`dependency-review-action` fails only on runtime scope by default, while this
+audit covers development groups and extras. Its `allow-ghsas` skips an advisory
+at every version, and it reads GitHub's advisory database rather than the
+PyPI/OSV data the full audit uses, so pull request and release results could
+disagree. It also needs explicit refs for `merge_group` and does not run
+locally. `scripts/compare_dependency_audits.py` therefore compares pip-audit's
 JSON reports. Local, push, and release runs leave `AUDIT_BASE` empty and fail on
 any advisory. Scheduled full audits with alerts are tracked in
 [VOL-2028](https://konghq.atlassian.net/browse/VOL-2028).
