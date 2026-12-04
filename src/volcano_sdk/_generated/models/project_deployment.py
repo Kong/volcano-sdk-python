@@ -20,6 +20,7 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.deployment_commit import DeploymentCommit
   from ..models.deployment_progress import DeploymentProgress
   from ..models.project_deployment_resource import ProjectDeploymentResource
 
@@ -48,6 +49,12 @@ class ProjectDeployment:
             completed_at (datetime.datetime | Unset):
             progress (DeploymentProgress | Unset): Normalized live progress derived from the deployment workflow and build
                 phases.
+            commit (DeploymentCommit | Unset): The commit the deployment's source came from: the commit a deploy client
+                reported, or for a deployment a Git deployment run made, the commit the run deployed. Absent when there is
+                neither. A frontend deployment that publishes another deployment's build carries the commit that deployment's
+                client reported; one that publishes a Git deployment run's build has none.
+            git_deployment_run_id (UUID | Unset): The Git deployment run that made this deployment. Absent for a deployment
+                no Git deployment run made.
      """
 
     id: UUID
@@ -61,6 +68,8 @@ class ProjectDeployment:
     error_message: str | Unset = UNSET
     completed_at: datetime.datetime | Unset = UNSET
     progress: DeploymentProgress | Unset = UNSET
+    commit: DeploymentCommit | Unset = UNSET
+    git_deployment_run_id: UUID | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -68,6 +77,7 @@ class ProjectDeployment:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.deployment_commit import DeploymentCommit # noqa: PLC0415
         from ..models.deployment_progress import DeploymentProgress # noqa: PLC0415
         from ..models.project_deployment_resource import ProjectDeploymentResource # noqa: PLC0415
         id = str(self.id)
@@ -96,6 +106,14 @@ class ProjectDeployment:
         if not isinstance(self.progress, Unset):
             progress = self.progress.to_dict()
 
+        commit: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.commit, Unset):
+            commit = self.commit.to_dict()
+
+        git_deployment_run_id: str | Unset = UNSET
+        if not isinstance(self.git_deployment_run_id, Unset):
+            git_deployment_run_id = str(self.git_deployment_run_id)
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -115,6 +133,10 @@ class ProjectDeployment:
             field_dict["completed_at"] = completed_at
         if progress is not UNSET:
             field_dict["progress"] = progress
+        if commit is not UNSET:
+            field_dict["commit"] = commit
+        if git_deployment_run_id is not UNSET:
+            field_dict["git_deployment_run_id"] = git_deployment_run_id
 
         return field_dict
 
@@ -122,6 +144,7 @@ class ProjectDeployment:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.deployment_commit import DeploymentCommit # noqa: PLC0415
         from ..models.deployment_progress import DeploymentProgress # noqa: PLC0415
         from ..models.project_deployment_resource import ProjectDeploymentResource # noqa: PLC0415
         d = dict(src_dict)
@@ -187,6 +210,26 @@ class ProjectDeployment:
 
 
 
+        _commit = d.pop("commit", UNSET)
+        commit: DeploymentCommit | Unset
+        if isinstance(_commit,  Unset):
+            commit = UNSET
+        else:
+            commit = DeploymentCommit.from_dict(_commit)
+
+
+
+
+        _git_deployment_run_id = d.pop("git_deployment_run_id", UNSET)
+        git_deployment_run_id: UUID | Unset
+        if isinstance(_git_deployment_run_id,  Unset):
+            git_deployment_run_id = UNSET
+        else:
+            git_deployment_run_id = UUID(_git_deployment_run_id)
+
+
+
+
         project_deployment = cls(
             id=id,
             project_id=project_id,
@@ -199,6 +242,8 @@ class ProjectDeployment:
             error_message=error_message,
             completed_at=completed_at,
             progress=progress,
+            commit=commit,
+            git_deployment_run_id=git_deployment_run_id,
         )
 
 

@@ -30,7 +30,10 @@ class ConnectProjectGitRequest:
                 repository_id or repo_full_name is required; when both are given they must identify the same live repository.
             repo_full_name (str | Unset): Deprecated selector kept for a compatibility window; prefer repository_id. Either
                 repository_id or repo_full_name is required.
-            root_directory (str | Unset): Monorepo subdirectory the project builds from. Omit for the repo root.
+            root_directory (str | Unset): Monorepo subdirectory the project builds from, relative to the repository root.
+                Omit it, or send an empty string, `.` or `/`, for the repository root. It is stored and returned in the form a
+                deploy reads it, as PUT /projects/{id}/git-connection/root-directory does: `./apps/web/` comes back as
+                `apps/web`.
             production_branch (str | Unset): The branch a push must land on to deploy, with three cases, because this is a
                 full replace and a read-modify-write client sends back whatever it read. Omit it to follow the repository's
                 GitHub default branch, which also discards a branch set earlier. Send back the branch the project already
@@ -41,7 +44,9 @@ class ConnectProjectGitRequest:
                 a Git branch name only: it does not have to exist yet, so a project can be pointed at a branch about to be
                 pushed. Changing repository and naming a branch other than the new repository's default in one request is
                 refused with 400, because the branch named is almost always the previous repository's, echoed back — connect
-                first, then set the branch.
+                first, then set the branch. A repository that reports no default branch, as one with no commits can, is
+                connected only by naming a branch, and any branch is accepted for it, including on a rebind. An empty repository
+                that still reports a default follows the rule above.
      """
 
     connection_id: UUID
