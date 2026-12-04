@@ -1,8 +1,8 @@
 from typing import Literal
 
-ImportProvider = Literal['vercel']
+ImportProvider = Literal['github', 'vercel']
 
-IMPORT_PROVIDER_VALUES: set[ImportProvider] = { 'vercel',  }
+IMPORT_PROVIDER_VALUES: set[ImportProvider] = { 'github', 'vercel',  }
 
 def check_import_provider(value: str) -> ImportProvider:
     if value in IMPORT_PROVIDER_VALUES:

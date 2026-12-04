@@ -12,6 +12,7 @@ from ..models.import_provider import check_import_provider
 from ..models.import_provider import ImportProvider
 from ..models.project_import_readiness import check_project_import_readiness
 from ..models.project_import_readiness import ProjectImportReadiness
+from ..types import UNSET, Unset
 from typing import cast
 import datetime
 
@@ -20,6 +21,7 @@ if TYPE_CHECKING:
   from ..models.project_import_action import ProjectImportAction
   from ..models.project_import_destination import ProjectImportDestination
   from ..models.project_import_finding import ProjectImportFinding
+  from ..models.project_import_source_scan import ProjectImportSourceScan
   from ..models.project_import_summary import ProjectImportSummary
 
 
@@ -35,7 +37,10 @@ class ProjectImportReport:
     """ 
         Attributes:
             schema_version (str):
-            provider (ImportProvider):
+            provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project through a Vercel
+                Integration connection. `github` imports a GitHub repository through the caller's own GitHub connection (`GET
+                /user/git/connections`) and one of its Volcano GitHub App installations; it has no connect flow of its own under
+                `/user/imports`.
             source (ImportSource):
             destination (ProjectImportDestination):
             actions (list[ProjectImportAction]):
@@ -46,6 +51,8 @@ class ProjectImportReport:
             capability_fingerprint (str):
             fingerprint (str):
             generated_at (datetime.datetime):
+            source_scan (ProjectImportSourceScan | Unset): `github` only. What the selected commit holds and what the import
+                deploys from it, found by preparing the commit the way a deployment does.
      """
 
     schema_version: str
@@ -60,6 +67,7 @@ class ProjectImportReport:
     capability_fingerprint: str
     fingerprint: str
     generated_at: datetime.datetime
+    source_scan: ProjectImportSourceScan | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -71,6 +79,7 @@ class ProjectImportReport:
         from ..models.project_import_action import ProjectImportAction # noqa: PLC0415
         from ..models.project_import_destination import ProjectImportDestination # noqa: PLC0415
         from ..models.project_import_finding import ProjectImportFinding # noqa: PLC0415
+        from ..models.project_import_source_scan import ProjectImportSourceScan # noqa: PLC0415
         from ..models.project_import_summary import ProjectImportSummary # noqa: PLC0415
         schema_version = self.schema_version
 
@@ -106,6 +115,10 @@ class ProjectImportReport:
 
         generated_at = self.generated_at.isoformat()
 
+        source_scan: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.source_scan, Unset):
+            source_scan = self.source_scan.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -123,6 +136,8 @@ class ProjectImportReport:
             "fingerprint": fingerprint,
             "generated_at": generated_at,
         })
+        if source_scan is not UNSET:
+            field_dict["source_scan"] = source_scan
 
         return field_dict
 
@@ -134,6 +149,7 @@ class ProjectImportReport:
         from ..models.project_import_action import ProjectImportAction # noqa: PLC0415
         from ..models.project_import_destination import ProjectImportDestination # noqa: PLC0415
         from ..models.project_import_finding import ProjectImportFinding # noqa: PLC0415
+        from ..models.project_import_source_scan import ProjectImportSourceScan # noqa: PLC0415
         from ..models.project_import_summary import ProjectImportSummary # noqa: PLC0415
         d = dict(src_dict)
         schema_version = d.pop("schema_version")
@@ -194,6 +210,16 @@ class ProjectImportReport:
 
 
 
+        _source_scan = d.pop("source_scan", UNSET)
+        source_scan: ProjectImportSourceScan | Unset
+        if isinstance(_source_scan,  Unset):
+            source_scan = UNSET
+        else:
+            source_scan = ProjectImportSourceScan.from_dict(_source_scan)
+
+
+
+
         project_import_report = cls(
             schema_version=schema_version,
             provider=provider,
@@ -207,6 +233,7 @@ class ProjectImportReport:
             capability_fingerprint=capability_fingerprint,
             fingerprint=fingerprint,
             generated_at=generated_at,
+            source_scan=source_scan,
         )
 
 

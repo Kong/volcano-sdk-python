@@ -34,7 +34,17 @@ class ProjectImportPreflightRequest:
             confirm_environment_variable_read (bool | Unset): Set to true only after the user confirms an immediately
                 preceding disclosure that the Vercel Integration grant permits reads and writes, while this preflight reads
                 production variable values only. When false or omitted, preflight reads variable metadata only and reports
-                readable values as manual input. Default: False.
+                readable values as manual input. `github` reads no variable values and ignores it. Default: False.
+            branch (str | Unset): `github` only. The branch to deploy, which becomes the project's production branch. Omit
+                it to use the repository's default branch.
+            root_directory (str | Unset): `github` only. The repository directory, relative to its root, that holds the
+                project, as in a monorepo. Omit it or send an empty string for the repository root. It becomes the project's
+                root directory. A deployment receives only this directory.
+            app_root (str | Unset): `github` only. The directory of the Next.js app, relative to `root_directory`, when the
+                root directory holds a workspace that installs the app, as in a pnpm, npm or Yarn monorepo. Omit it or send an
+                empty string for the app at the root directory. It becomes the project's frontend app root. A repository whose
+                `.volcano/source-layout.json` names its frontends takes none, and sending one is refused with
+                `import_source_invalid`.
      """
 
     connection_id: UUID
@@ -42,6 +52,9 @@ class ProjectImportPreflightRequest:
     project_name: str
     target: ProjectImportTarget
     confirm_environment_variable_read: bool | Unset = False
+    branch: str | Unset = UNSET
+    root_directory: str | Unset = UNSET
+    app_root: str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -59,6 +72,12 @@ class ProjectImportPreflightRequest:
 
         confirm_environment_variable_read = self.confirm_environment_variable_read
 
+        branch = self.branch
+
+        root_directory = self.root_directory
+
+        app_root = self.app_root
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -70,6 +89,12 @@ class ProjectImportPreflightRequest:
         })
         if confirm_environment_variable_read is not UNSET:
             field_dict["confirm_environment_variable_read"] = confirm_environment_variable_read
+        if branch is not UNSET:
+            field_dict["branch"] = branch
+        if root_directory is not UNSET:
+            field_dict["root_directory"] = root_directory
+        if app_root is not UNSET:
+            field_dict["app_root"] = app_root
 
         return field_dict
 
@@ -94,12 +119,21 @@ class ProjectImportPreflightRequest:
 
         confirm_environment_variable_read = d.pop("confirm_environment_variable_read", UNSET)
 
+        branch = d.pop("branch", UNSET)
+
+        root_directory = d.pop("root_directory", UNSET)
+
+        app_root = d.pop("app_root", UNSET)
+
         project_import_preflight_request = cls(
             connection_id=connection_id,
             source_id=source_id,
             project_name=project_name,
             target=target,
             confirm_environment_variable_read=confirm_environment_variable_read,
+            branch=branch,
+            root_directory=root_directory,
+            app_root=app_root,
         )
 
 

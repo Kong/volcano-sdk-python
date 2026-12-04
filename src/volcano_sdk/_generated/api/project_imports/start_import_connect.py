@@ -121,7 +121,10 @@ def sync_detailed(
     public provider callback.
 
     Args:
-        provider (ImportProvider | Unset):
+        provider (ImportProvider | Unset): Where an import comes from. `vercel` imports a Vercel
+            project through a Vercel Integration connection. `github` imports a GitHub repository
+            through the caller's own GitHub connection (`GET /user/git/connections`) and one of its
+            Volcano GitHub App installations; it has no connect flow of its own under `/user/imports`.
         redirect (str | Unset):
         callback_url (str | Unset):
 
@@ -162,7 +165,10 @@ def sync(
     public provider callback.
 
     Args:
-        provider (ImportProvider | Unset):
+        provider (ImportProvider | Unset): Where an import comes from. `vercel` imports a Vercel
+            project through a Vercel Integration connection. `github` imports a GitHub repository
+            through the caller's own GitHub connection (`GET /user/git/connections`) and one of its
+            Volcano GitHub App installations; it has no connect flow of its own under `/user/imports`.
         redirect (str | Unset):
         callback_url (str | Unset):
 
@@ -198,7 +204,10 @@ async def asyncio_detailed(
     public provider callback.
 
     Args:
-        provider (ImportProvider | Unset):
+        provider (ImportProvider | Unset): Where an import comes from. `vercel` imports a Vercel
+            project through a Vercel Integration connection. `github` imports a GitHub repository
+            through the caller's own GitHub connection (`GET /user/git/connections`) and one of its
+            Volcano GitHub App installations; it has no connect flow of its own under `/user/imports`.
         redirect (str | Unset):
         callback_url (str | Unset):
 
@@ -239,7 +248,10 @@ async def asyncio(
     public provider callback.
 
     Args:
-        provider (ImportProvider | Unset):
+        provider (ImportProvider | Unset): Where an import comes from. `vercel` imports a Vercel
+            project through a Vercel Integration connection. `github` imports a GitHub repository
+            through the caller's own GitHub connection (`GET /user/git/connections`) and one of its
+            Volcano GitHub App installations; it has no connect flow of its own under `/user/imports`.
         redirect (str | Unset):
         callback_url (str | Unset):
 

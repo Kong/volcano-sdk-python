@@ -90,6 +90,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_409
 
+    if response.status_code == 413:
+        response_413 = Error.from_dict(response.json())
+
+
+
+        return response_413
+
     if response.status_code == 422:
         response_422 = Error.from_dict(response.json())
 
@@ -141,13 +148,20 @@ def sync_detailed(
     idempotency_key: str,
 
 ) -> Response[Error | ProjectImportRun]:
-    """ Start a Vercel project import
+    """ Start a project import
 
-     Creates a Volcano project from an importable production preflight report. Retrying the same request
-    with the same Idempotency-Key returns the existing run.
+     Creates a Volcano project from an importable production preflight report and queues its first
+    deployment. Retrying the same request with the same Idempotency-Key returns the existing run. For
+    `github`, the project is connected to the repository and branch, deploys functions and every
+    supported frontend, stores the request's variables, and is refused with
+    `import_source_not_importable` when nothing can be deployed. A push to the branch after preflight
+    makes the request stale.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         idempotency_key (str):
         body (ProjectImportStartRequest):
 
@@ -181,13 +195,20 @@ def sync(
     idempotency_key: str,
 
 ) -> Error | ProjectImportRun | None:
-    """ Start a Vercel project import
+    """ Start a project import
 
-     Creates a Volcano project from an importable production preflight report. Retrying the same request
-    with the same Idempotency-Key returns the existing run.
+     Creates a Volcano project from an importable production preflight report and queues its first
+    deployment. Retrying the same request with the same Idempotency-Key returns the existing run. For
+    `github`, the project is connected to the repository and branch, deploys functions and every
+    supported frontend, stores the request's variables, and is refused with
+    `import_source_not_importable` when nothing can be deployed. A push to the branch after preflight
+    makes the request stale.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         idempotency_key (str):
         body (ProjectImportStartRequest):
 
@@ -216,13 +237,20 @@ async def asyncio_detailed(
     idempotency_key: str,
 
 ) -> Response[Error | ProjectImportRun]:
-    """ Start a Vercel project import
+    """ Start a project import
 
-     Creates a Volcano project from an importable production preflight report. Retrying the same request
-    with the same Idempotency-Key returns the existing run.
+     Creates a Volcano project from an importable production preflight report and queues its first
+    deployment. Retrying the same request with the same Idempotency-Key returns the existing run. For
+    `github`, the project is connected to the repository and branch, deploys functions and every
+    supported frontend, stores the request's variables, and is refused with
+    `import_source_not_importable` when nothing can be deployed. A push to the branch after preflight
+    makes the request stale.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         idempotency_key (str):
         body (ProjectImportStartRequest):
 
@@ -256,13 +284,20 @@ async def asyncio(
     idempotency_key: str,
 
 ) -> Error | ProjectImportRun | None:
-    """ Start a Vercel project import
+    """ Start a project import
 
-     Creates a Volcano project from an importable production preflight report. Retrying the same request
-    with the same Idempotency-Key returns the existing run.
+     Creates a Volcano project from an importable production preflight report and queues its first
+    deployment. Retrying the same request with the same Idempotency-Key returns the existing run. For
+    `github`, the project is connected to the repository and branch, deploys functions and every
+    supported frontend, stores the request's variables, and is refused with
+    `import_source_not_importable` when nothing can be deployed. A push to the branch after preflight
+    makes the request stale.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         idempotency_key (str):
         body (ProjectImportStartRequest):
 

@@ -33,7 +33,10 @@ class ProjectImportRun:
     """ 
         Attributes:
             id (str):
-            provider (ImportProvider):
+            provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project through a Vercel
+                Integration connection. `github` imports a GitHub repository through the caller's own GitHub connection (`GET
+                /user/git/connections`) and one of its Volcano GitHub App installations; it has no connect flow of its own under
+                `/user/imports`.
             source_id (str):
             destination_project_name (str):
             resource (ResourceReference): Stable reference to a Volcano resource.
@@ -41,7 +44,10 @@ class ProjectImportRun:
             status (ProjectImportRunStatus):
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
-            error_code (str | Unset):
+            error_code (str | Unset): Set when `status` is `failed`: `import.deployment_skipped` when the import's
+                deployment was skipped, otherwise the error code of the Git deployment run the import started (see
+                `GitDeploymentRunError.code`), such as `source_invalid`, `deploy_refused`, `child_deploy_failed`,
+                `child_deploy_not_started`, or `deploy_failed`. Treat a code you do not know as a failure.
             error_message (str | Unset):
      """
 

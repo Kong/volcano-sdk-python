@@ -87,6 +87,13 @@ def _parse_response(*, client: AuthenticatedClient | Client, response: httpx.Res
 
         return response_409
 
+    if response.status_code == 422:
+        response_422 = Error.from_dict(response.json())
+
+
+
+        return response_422
+
     if response.status_code == 429:
         response_429 = Error.from_dict(response.json())
 
@@ -132,10 +139,20 @@ def sync_detailed(
 ) -> Response[Error | ProjectImportReport]:
     """ Check whether a provider project is ready to import
 
-     Produces a deterministic read-only readiness report for a proposed new Volcano project.
+     Produces a deterministic read-only readiness report for a proposed new Volcano project. For
+    `github`, resolves the branch head, prepares that commit under `root_directory` the way a deployment
+    does, and returns what it holds in `source_scan`, with `candidates` below the root directory that a
+    preflight with other settings would deploy. Unsupported items are reported and left out, including a
+    frontend `.volcano/source-layout.json` names that Volcano cannot build: the import deploys
+    everything else. The report is `blocked` when nothing can be deployed, or when an unsupported item
+    would still fail the first deployment: a function under `volcano/functions` that holds TypeScript
+    with no entry the build compiles.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         body (ProjectImportPreflightRequest):
 
     Raises:
@@ -168,10 +185,20 @@ def sync(
 ) -> Error | ProjectImportReport | None:
     """ Check whether a provider project is ready to import
 
-     Produces a deterministic read-only readiness report for a proposed new Volcano project.
+     Produces a deterministic read-only readiness report for a proposed new Volcano project. For
+    `github`, resolves the branch head, prepares that commit under `root_directory` the way a deployment
+    does, and returns what it holds in `source_scan`, with `candidates` below the root directory that a
+    preflight with other settings would deploy. Unsupported items are reported and left out, including a
+    frontend `.volcano/source-layout.json` names that Volcano cannot build: the import deploys
+    everything else. The report is `blocked` when nothing can be deployed, or when an unsupported item
+    would still fail the first deployment: a function under `volcano/functions` that holds TypeScript
+    with no entry the build compiles.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         body (ProjectImportPreflightRequest):
 
     Raises:
@@ -199,10 +226,20 @@ async def asyncio_detailed(
 ) -> Response[Error | ProjectImportReport]:
     """ Check whether a provider project is ready to import
 
-     Produces a deterministic read-only readiness report for a proposed new Volcano project.
+     Produces a deterministic read-only readiness report for a proposed new Volcano project. For
+    `github`, resolves the branch head, prepares that commit under `root_directory` the way a deployment
+    does, and returns what it holds in `source_scan`, with `candidates` below the root directory that a
+    preflight with other settings would deploy. Unsupported items are reported and left out, including a
+    frontend `.volcano/source-layout.json` names that Volcano cannot build: the import deploys
+    everything else. The report is `blocked` when nothing can be deployed, or when an unsupported item
+    would still fail the first deployment: a function under `volcano/functions` that holds TypeScript
+    with no entry the build compiles.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         body (ProjectImportPreflightRequest):
 
     Raises:
@@ -235,10 +272,20 @@ async def asyncio(
 ) -> Error | ProjectImportReport | None:
     """ Check whether a provider project is ready to import
 
-     Produces a deterministic read-only readiness report for a proposed new Volcano project.
+     Produces a deterministic read-only readiness report for a proposed new Volcano project. For
+    `github`, resolves the branch head, prepares that commit under `root_directory` the way a deployment
+    does, and returns what it holds in `source_scan`, with `candidates` below the root directory that a
+    preflight with other settings would deploy. Unsupported items are reported and left out, including a
+    frontend `.volcano/source-layout.json` names that Volcano cannot build: the import deploys
+    everything else. The report is `blocked` when nothing can be deployed, or when an unsupported item
+    would still fail the first deployment: a function under `volcano/functions` that holds TypeScript
+    with no entry the build compiles.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         body (ProjectImportPreflightRequest):
 
     Raises:
