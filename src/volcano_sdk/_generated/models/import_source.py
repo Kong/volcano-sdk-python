@@ -8,7 +8,11 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
+from typing import cast
 
+if TYPE_CHECKING:
+  from ..models.import_source_repository import ImportSourceRepository
 
 
 
@@ -22,16 +26,20 @@ T = TypeVar("T", bound="ImportSource")
 class ImportSource:
     """ 
         Attributes:
-            id (str):
-            name (str):
-            account_id (str):
-            framework (str):
+            id (str): Provider identifier. For `github`, the repository's stable numeric GitHub ID.
+            name (str): For `github`, the repository's `owner/name`.
+            account_id (str): For `github`, the login of the account that owns the repository.
+            framework (str): For `github`, empty in the source list and `nextjs` in a preflight report when the commit holds
+                a supported frontend.
+            repository (ImportSourceRepository | Unset): A GitHub repository the caller reaches through one of its Volcano
+                GitHub App installations. Only `github` sources have one.
      """
 
     id: str
     name: str
     account_id: str
     framework: str
+    repository: ImportSourceRepository | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -39,6 +47,7 @@ class ImportSource:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.import_source_repository import ImportSourceRepository # noqa: PLC0415
         id = self.id
 
         name = self.name
@@ -46,6 +55,10 @@ class ImportSource:
         account_id = self.account_id
 
         framework = self.framework
+
+        repository: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.repository, Unset):
+            repository = self.repository.to_dict()
 
 
         field_dict: dict[str, Any] = {}
@@ -56,6 +69,8 @@ class ImportSource:
             "account_id": account_id,
             "framework": framework,
         })
+        if repository is not UNSET:
+            field_dict["repository"] = repository
 
         return field_dict
 
@@ -63,6 +78,7 @@ class ImportSource:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.import_source_repository import ImportSourceRepository # noqa: PLC0415
         d = dict(src_dict)
         id = d.pop("id")
 
@@ -72,11 +88,22 @@ class ImportSource:
 
         framework = d.pop("framework")
 
+        _repository = d.pop("repository", UNSET)
+        repository: ImportSourceRepository | Unset
+        if isinstance(_repository,  Unset):
+            repository = UNSET
+        else:
+            repository = ImportSourceRepository.from_dict(_repository)
+
+
+
+
         import_source = cls(
             id=id,
             name=name,
             account_id=account_id,
             framework=framework,
+            repository=repository,
         )
 
 

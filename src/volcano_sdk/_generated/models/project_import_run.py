@@ -18,6 +18,7 @@ import datetime
 
 if TYPE_CHECKING:
   from ..models.deployment_reference import DeploymentReference
+  from ..models.git_deployment_migration_failure import GitDeploymentMigrationFailure
   from ..models.resource_reference import ResourceReference
 
 
@@ -33,7 +34,10 @@ class ProjectImportRun:
     """ 
         Attributes:
             id (str):
-            provider (ImportProvider):
+            provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project through a Vercel
+                Integration connection. `github` imports a GitHub repository through the caller's own GitHub connection (`GET
+                /user/git/connections`) and one of its Volcano GitHub App installations; it has no connect flow of its own under
+                `/user/imports`.
             source_id (str):
             destination_project_name (str):
             resource (ResourceReference): Stable reference to a Volcano resource.
@@ -41,8 +45,17 @@ class ProjectImportRun:
             status (ProjectImportRunStatus):
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
-            error_code (str | Unset):
+            error_code (str | Unset): Set when `status` is `failed`: `import.deployment_skipped` when the import's
+                deployment was skipped, otherwise the error code of the Git deployment run the import started (see
+                `GitDeploymentRunError.code`), such as `migration_failed`, `migration_invalid_layout`, `migration_timeout`,
+                `source_invalid`, `deploy_refused`, `child_deploy_failed`, `child_deploy_not_started`, or `deploy_failed`. Treat
+                a code you do not know as a failure.
             error_message (str | Unset):
+            migration_failure (GitDeploymentMigrationFailure | Unset): The migration run that failed a deployment run, and
+                the file whose SQL failed when one did. A Git deployment run or an import run carries it when its error code is
+                `migration_failed` and a migration run it started failed. When migration runs on several databases failed, the
+                first by database name. Nothing from the push deployed. Fix the file and push again: the next run applies only
+                the files the database's history does not record.
      """
 
     id: str
@@ -56,6 +69,7 @@ class ProjectImportRun:
     updated_at: datetime.datetime
     error_code: str | Unset = UNSET
     error_message: str | Unset = UNSET
+    migration_failure: GitDeploymentMigrationFailure | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
 
@@ -64,6 +78,7 @@ class ProjectImportRun:
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.deployment_reference import DeploymentReference # noqa: PLC0415
+        from ..models.git_deployment_migration_failure import GitDeploymentMigrationFailure # noqa: PLC0415
         from ..models.resource_reference import ResourceReference # noqa: PLC0415
         id = self.id
 
@@ -87,6 +102,10 @@ class ProjectImportRun:
 
         error_message = self.error_message
 
+        migration_failure: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.migration_failure, Unset):
+            migration_failure = self.migration_failure.to_dict()
+
 
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
@@ -105,6 +124,8 @@ class ProjectImportRun:
             field_dict["error_code"] = error_code
         if error_message is not UNSET:
             field_dict["error_message"] = error_message
+        if migration_failure is not UNSET:
+            field_dict["migration_failure"] = migration_failure
 
         return field_dict
 
@@ -113,6 +134,7 @@ class ProjectImportRun:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.deployment_reference import DeploymentReference # noqa: PLC0415
+        from ..models.git_deployment_migration_failure import GitDeploymentMigrationFailure # noqa: PLC0415
         from ..models.resource_reference import ResourceReference # noqa: PLC0415
         d = dict(src_dict)
         id = d.pop("id")
@@ -155,6 +177,16 @@ class ProjectImportRun:
 
         error_message = d.pop("error_message", UNSET)
 
+        _migration_failure = d.pop("migration_failure", UNSET)
+        migration_failure: GitDeploymentMigrationFailure | Unset
+        if isinstance(_migration_failure,  Unset):
+            migration_failure = UNSET
+        else:
+            migration_failure = GitDeploymentMigrationFailure.from_dict(_migration_failure)
+
+
+
+
         project_import_run = cls(
             id=id,
             provider=provider,
@@ -167,6 +199,7 @@ class ProjectImportRun:
             updated_at=updated_at,
             error_code=error_code,
             error_message=error_message,
+            migration_failure=migration_failure,
         )
 
 

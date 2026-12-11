@@ -29,7 +29,10 @@ class ImportConnection:
     """ 
         Attributes:
             id (UUID):
-            provider (ImportProvider):
+            provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project through a Vercel
+                Integration connection. `github` imports a GitHub repository through the caller's own GitHub connection (`GET
+                /user/git/connections`) and one of its Volcano GitHub App installations; it has no connect flow of its own under
+                `/user/imports`.
             account_id (str):
             account_name (str):
             configuration_id (str):

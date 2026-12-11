@@ -24,10 +24,13 @@ class SandboxAccessRequest:
     """
         Attributes:
             port (int):
+            parent_origin (str | Unset): Exact dashboard origin required for a Builder viewport grant. Supplying it for an
+                ordinary sandbox port returns 400.
             expires_in_seconds (int | Unset):  Default: 300.
      """
 
     port: int
+    parent_origin: str | Unset = UNSET
     expires_in_seconds: int | Unset = 300
 
 
@@ -37,6 +40,8 @@ class SandboxAccessRequest:
     def to_dict(self) -> dict[str, Any]:
         port = self.port
 
+        parent_origin = self.parent_origin
+
         expires_in_seconds = self.expires_in_seconds
 
 
@@ -45,6 +50,8 @@ class SandboxAccessRequest:
         field_dict.update({
             "port": port,
         })
+        if parent_origin is not UNSET:
+            field_dict["parent_origin"] = parent_origin
         if expires_in_seconds is not UNSET:
             field_dict["expires_in_seconds"] = expires_in_seconds
 
@@ -57,10 +64,13 @@ class SandboxAccessRequest:
         d = dict(src_dict)
         port = d.pop("port")
 
+        parent_origin = d.pop("parent_origin", UNSET)
+
         expires_in_seconds = d.pop("expires_in_seconds", UNSET)
 
         sandbox_access_request = cls(
             port=port,
+            parent_origin=parent_origin,
             expires_in_seconds=expires_in_seconds,
         )
 

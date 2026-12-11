@@ -8,6 +8,7 @@ from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
+from ..types import UNSET, Unset
 from typing import cast
 from uuid import UUID
 import datetime
@@ -29,12 +30,14 @@ class SandboxDeployment:
             status (str):
             created_at (datetime.datetime):
             updated_at (datetime.datetime):
+            error_code (str | Unset): Platform failure code recorded for this deployment.
      """
 
     id: UUID
     status: str
     created_at: datetime.datetime
     updated_at: datetime.datetime
+    error_code: str | Unset = UNSET
 
 
 
@@ -49,6 +52,8 @@ class SandboxDeployment:
 
         updated_at = self.updated_at.isoformat()
 
+        error_code = self.error_code
+
 
         field_dict: dict[str, Any] = {}
 
@@ -58,6 +63,8 @@ class SandboxDeployment:
             "created_at": created_at,
             "updated_at": updated_at,
         })
+        if error_code is not UNSET:
+            field_dict["error_code"] = error_code
 
         return field_dict
 
@@ -83,11 +90,14 @@ class SandboxDeployment:
 
 
 
+        error_code = d.pop("error_code", UNSET)
+
         sandbox_deployment = cls(
             id=id,
             status=status,
             created_at=created_at,
             updated_at=updated_at,
+            error_code=error_code,
         )
 
         return sandbox_deployment

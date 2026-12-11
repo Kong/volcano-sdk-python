@@ -135,10 +135,15 @@ def sync_detailed(
 ) -> Response[Error | ImportSourcesResponse]:
     """ List project sources available from a provider connection
 
-     Lists provider projects without changing provider or Volcano resources.
+     Lists provider projects without changing provider or Volcano resources. For `github`, lists every
+    repository the GitHub connection reaches through each of its Volcano GitHub App installations, with
+    its default branch and whether it is empty.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         connection_id (UUID):
 
     Raises:
@@ -171,10 +176,15 @@ def sync(
 ) -> Error | ImportSourcesResponse | None:
     """ List project sources available from a provider connection
 
-     Lists provider projects without changing provider or Volcano resources.
+     Lists provider projects without changing provider or Volcano resources. For `github`, lists every
+    repository the GitHub connection reaches through each of its Volcano GitHub App installations, with
+    its default branch and whether it is empty.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         connection_id (UUID):
 
     Raises:
@@ -202,10 +212,15 @@ async def asyncio_detailed(
 ) -> Response[Error | ImportSourcesResponse]:
     """ List project sources available from a provider connection
 
-     Lists provider projects without changing provider or Volcano resources.
+     Lists provider projects without changing provider or Volcano resources. For `github`, lists every
+    repository the GitHub connection reaches through each of its Volcano GitHub App installations, with
+    its default branch and whether it is empty.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         connection_id (UUID):
 
     Raises:
@@ -238,10 +253,15 @@ async def asyncio(
 ) -> Error | ImportSourcesResponse | None:
     """ List project sources available from a provider connection
 
-     Lists provider projects without changing provider or Volcano resources.
+     Lists provider projects without changing provider or Volcano resources. For `github`, lists every
+    repository the GitHub connection reaches through each of its Volcano GitHub App installations, with
+    its default branch and whether it is empty.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         connection_id (UUID):
 
     Raises:

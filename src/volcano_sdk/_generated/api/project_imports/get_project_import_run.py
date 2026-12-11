@@ -99,7 +99,10 @@ def sync_detailed(
     """ Get a project import run
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         run_id (UUID):
 
     Raises:
@@ -133,7 +136,10 @@ def sync(
     """ Get a project import run
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         run_id (UUID):
 
     Raises:
@@ -162,7 +168,10 @@ async def asyncio_detailed(
     """ Get a project import run
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         run_id (UUID):
 
     Raises:
@@ -196,7 +205,10 @@ async def asyncio(
     """ Get a project import run
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         run_id (UUID):
 
     Raises:

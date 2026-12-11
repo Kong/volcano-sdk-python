@@ -130,7 +130,10 @@ def sync_detailed(
     cookie created by startImportConnect.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         state (str):
         code (str | Unset):
         error (str | Unset):
@@ -185,7 +188,10 @@ def sync(
     cookie created by startImportConnect.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         state (str):
         code (str | Unset):
         error (str | Unset):
@@ -235,7 +241,10 @@ async def asyncio_detailed(
     cookie created by startImportConnect.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         state (str):
         code (str | Unset):
         error (str | Unset):
@@ -290,7 +299,10 @@ async def asyncio(
     cookie created by startImportConnect.
 
     Args:
-        provider (ImportProvider):
+        provider (ImportProvider): Where an import comes from. `vercel` imports a Vercel project
+            through a Vercel Integration connection. `github` imports a GitHub repository through the
+            caller's own GitHub connection (`GET /user/git/connections`) and one of its Volcano GitHub
+            App installations; it has no connect flow of its own under `/user/imports`.
         state (str):
         code (str | Unset):
         error (str | Unset):
