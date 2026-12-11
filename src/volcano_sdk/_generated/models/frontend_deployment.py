@@ -20,6 +20,7 @@ from uuid import UUID
 import datetime
 
 if TYPE_CHECKING:
+  from ..models.deployment_commit import DeploymentCommit
   from ..models.deployment_progress import DeploymentProgress
 
 
@@ -46,6 +47,14 @@ class FrontendDeployment:
             updated_at (datetime.datetime):
             initiated_by (str | Unset): Platform user that triggered a request-initiated deployment; absent for git and
                 system deployments.
+            commit (DeploymentCommit | Unset): The commit the deployment's source came from: the commit a deploy client
+                reported, or for a deployment a Git deployment run made, the commit the run deployed. Absent when there is
+                neither. A frontend deployment that publishes another deployment's build carries the commit that deployment's
+                client reported; one that publishes a Git deployment run's build has none.
+            git_deployment_run_id (UUID | Unset): The Git deployment run that made this deployment. Absent for a deployment
+                no Git deployment run made.
+            source_deployment_id (UUID | Unset): The deployment whose build this deployment published instead of compiling
+                its own source. Absent when the deployment compiled.
             site_url (str | Unset):
             build_duration_seconds (int | Unset): Total build time recorded for this deployment, in seconds.
             build_count (int | Unset): Number of completed builds included in build_duration_seconds.
@@ -64,6 +73,9 @@ class FrontendDeployment:
     created_at: datetime.datetime
     updated_at: datetime.datetime
     initiated_by: str | Unset = UNSET
+    commit: DeploymentCommit | Unset = UNSET
+    git_deployment_run_id: UUID | Unset = UNSET
+    source_deployment_id: UUID | Unset = UNSET
     site_url: str | Unset = UNSET
     build_duration_seconds: int | Unset = UNSET
     build_count: int | Unset = UNSET
@@ -77,6 +89,7 @@ class FrontendDeployment:
 
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.deployment_commit import DeploymentCommit # noqa: PLC0415
         from ..models.deployment_progress import DeploymentProgress # noqa: PLC0415
         id = str(self.id)
 
@@ -95,6 +108,18 @@ class FrontendDeployment:
         updated_at = self.updated_at.isoformat()
 
         initiated_by = self.initiated_by
+
+        commit: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.commit, Unset):
+            commit = self.commit.to_dict()
+
+        git_deployment_run_id: str | Unset = UNSET
+        if not isinstance(self.git_deployment_run_id, Unset):
+            git_deployment_run_id = str(self.git_deployment_run_id)
+
+        source_deployment_id: str | Unset = UNSET
+        if not isinstance(self.source_deployment_id, Unset):
+            source_deployment_id = str(self.source_deployment_id)
 
         site_url = self.site_url
 
@@ -127,6 +152,12 @@ class FrontendDeployment:
         })
         if initiated_by is not UNSET:
             field_dict["initiated_by"] = initiated_by
+        if commit is not UNSET:
+            field_dict["commit"] = commit
+        if git_deployment_run_id is not UNSET:
+            field_dict["git_deployment_run_id"] = git_deployment_run_id
+        if source_deployment_id is not UNSET:
+            field_dict["source_deployment_id"] = source_deployment_id
         if site_url is not UNSET:
             field_dict["site_url"] = site_url
         if build_duration_seconds is not UNSET:
@@ -146,6 +177,7 @@ class FrontendDeployment:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.deployment_commit import DeploymentCommit # noqa: PLC0415
         from ..models.deployment_progress import DeploymentProgress # noqa: PLC0415
         d = dict(src_dict)
         id = UUID(d.pop("id"))
@@ -190,6 +222,36 @@ class FrontendDeployment:
 
         initiated_by = d.pop("initiated_by", UNSET)
 
+        _commit = d.pop("commit", UNSET)
+        commit: DeploymentCommit | Unset
+        if isinstance(_commit,  Unset):
+            commit = UNSET
+        else:
+            commit = DeploymentCommit.from_dict(_commit)
+
+
+
+
+        _git_deployment_run_id = d.pop("git_deployment_run_id", UNSET)
+        git_deployment_run_id: UUID | Unset
+        if isinstance(_git_deployment_run_id,  Unset):
+            git_deployment_run_id = UNSET
+        else:
+            git_deployment_run_id = UUID(_git_deployment_run_id)
+
+
+
+
+        _source_deployment_id = d.pop("source_deployment_id", UNSET)
+        source_deployment_id: UUID | Unset
+        if isinstance(_source_deployment_id,  Unset):
+            source_deployment_id = UNSET
+        else:
+            source_deployment_id = UUID(_source_deployment_id)
+
+
+
+
         site_url = d.pop("site_url", UNSET)
 
         build_duration_seconds = d.pop("build_duration_seconds", UNSET)
@@ -228,6 +290,9 @@ class FrontendDeployment:
             created_at=created_at,
             updated_at=updated_at,
             initiated_by=initiated_by,
+            commit=commit,
+            git_deployment_run_id=git_deployment_run_id,
+            source_deployment_id=source_deployment_id,
             site_url=site_url,
             build_duration_seconds=build_duration_seconds,
             build_count=build_count,

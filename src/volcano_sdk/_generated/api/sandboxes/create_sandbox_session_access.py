@@ -77,6 +77,12 @@ def sync_detailed(
 ) -> Response[Error | SandboxAccess]:
     """ Issue a short-lived port-scoped access credential
 
+     On a managed cloud Builder session, use the registered Builder project's assigned
+    `BUILDER_SANDBOX_KEY` or a full-scope project token for that project to issue port-3000 viewport
+    access. The URL names the session host. Submit the returned token to /_volcano/access on that host
+    from the configured dashboard origin. A renewal form with renew=1 returns HTTP 204. A denied grant
+    returns 403. A temporary authorization outage returns 503.
+
     Args:
         session_id (UUID):
         body (SandboxAccessRequest):
@@ -111,6 +117,12 @@ def sync(
 ) -> Error | SandboxAccess | None:
     """ Issue a short-lived port-scoped access credential
 
+     On a managed cloud Builder session, use the registered Builder project's assigned
+    `BUILDER_SANDBOX_KEY` or a full-scope project token for that project to issue port-3000 viewport
+    access. The URL names the session host. Submit the returned token to /_volcano/access on that host
+    from the configured dashboard origin. A renewal form with renew=1 returns HTTP 204. A denied grant
+    returns 403. A temporary authorization outage returns 503.
+
     Args:
         session_id (UUID):
         body (SandboxAccessRequest):
@@ -139,6 +151,12 @@ async def asyncio_detailed(
 
 ) -> Response[Error | SandboxAccess]:
     """ Issue a short-lived port-scoped access credential
+
+     On a managed cloud Builder session, use the registered Builder project's assigned
+    `BUILDER_SANDBOX_KEY` or a full-scope project token for that project to issue port-3000 viewport
+    access. The URL names the session host. Submit the returned token to /_volcano/access on that host
+    from the configured dashboard origin. A renewal form with renew=1 returns HTTP 204. A denied grant
+    returns 403. A temporary authorization outage returns 503.
 
     Args:
         session_id (UUID):
@@ -173,6 +191,12 @@ async def asyncio(
 
 ) -> Error | SandboxAccess | None:
     """ Issue a short-lived port-scoped access credential
+
+     On a managed cloud Builder session, use the registered Builder project's assigned
+    `BUILDER_SANDBOX_KEY` or a full-scope project token for that project to issue port-3000 viewport
+    access. The URL names the session host. Submit the returned token to /_volcano/access on that host
+    from the configured dashboard origin. A renewal form with renew=1 returns HTTP 204. A denied grant
+    returns 403. A temporary authorization outage returns 503.
 
     Args:
         session_id (UUID):
